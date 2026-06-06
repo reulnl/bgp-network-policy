@@ -37,6 +37,10 @@ python3 bgp_topology.py 64496
 # PNG output
 python3 bgp_topology.py --format png
 
+# Write directly to a custom directory (e.g. a webserver folder)
+python3 bgp_topology.py --output /var/www/html/bgp
+python3 bgp_topology.py --output ~/public_html/bgp
+
 # Skip AS name lookups (faster)
 python3 bgp_topology.py --no-names
 

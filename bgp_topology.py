@@ -381,7 +381,7 @@ def main():
     parser = argparse.ArgumentParser(description="BGP network policy visualizer")
     parser.add_argument("asn",      nargs="?", type=int, default=215296)
     parser.add_argument("--output", "-o", default="output",
-                        help="Output directory (default: ./output)")
+                        help="Output directory, absolute or relative (default: ./output)")
     parser.add_argument("--format", "-f", default="svg",
                         choices=["svg", "png", "pdf"])
     parser.add_argument("--no-names",  action="store_true",
@@ -394,8 +394,8 @@ def main():
         USE_CACHE = False
 
     asn     = args.asn
-    out_dir = Path(args.output)
-    out_dir.mkdir(exist_ok=True)
+    out_dir = Path(args.output).expanduser().resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"\n=== BGP Network Policies for AS{asn} ===\n")
 
